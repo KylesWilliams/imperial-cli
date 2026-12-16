@@ -1,21 +1,18 @@
 # Imperial CLI
 
-**Status: Planning / pre-alpha. No working implementation or released package yet.**
+[![CI](https://github.com/KylesWilliams/imperial-cli/actions/workflows/tests.yml/badge.svg)](https://github.com/KylesWilliams/imperial-cli/actions)
 
-A cross-platform command-line toolkit for scaffolding, validating and packaging Garry's Mod addons.
+**v0.1.0 development preview · MIT · Python 3.10+**
 
-## Planned scope
+Scaffold new Garry's Mod addons, check basic directory structure and create ordinary ZIP archives without dependencies.
 
-- Addon scaffolding from minimal templates
-- File and manifest validation
-- Reproducible packaging with explicit exclusions
+```sh
+python imperial_cli.py new my-addon
+python imperial_cli.py validate my-addon
+python imperial_cli.py package my-addon my-addon.zip
+python -m unittest discover -s tests -v
+```
 
-## First milestone
+Packaging includes recognized engine content directories, ignores hidden files and symlinks, and refuses existing output files. It does not detect secrets embedded in source or establish redistribution rights: inspect every archive before sharing. ZIP is not GMA; Steam Workshop publishing, Lua linting and engine validation are not implemented. CI is configured, game validation is pending.
 
-A fresh addon can be scaffolded, validated and packaged on Windows and Linux without including secrets or unrelated files.
-
-See [ROADMAP.md](ROADMAP.md) for the implementation plan. Please do not treat this repository as an installable package until the first working preview is published and tested.
-
-Part of Imperial Open Source. Independent community project; not affiliated with Facepunch, Valve or Discord. No private Imperial server code or proprietary assets are included.
-
-Existing companion tools: [Model Tools](https://github.com/KylesWilliams/imperial-model-tools), [DevKit](https://github.com/KylesWilliams/imperial-devkit), [UI](https://github.com/KylesWilliams/imperial-ui).
+Independent project; no private Imperial server files included.
