@@ -26,3 +26,21 @@ class CliTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scaffold(tmp, "../escape")
             self.assertTrue(validate(tmp))
+
+    def test_realm_templates_and_preview(self):
+        from imperial_cli import package_entries
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            for realm in ("client", "server"):
+                root = scaffold(base, realm + "-addon", realm)
+                expected = "lua/autorun/" + realm + "/" + realm + "_addon.lua"
+                self.assertEqual([name for _, name in package_entries(root)], [expected])
+                (root / "lua/.private").write_text("not packaged")
+                self.assertEqual([name for _, name in package_entries(root)], [expected])
+                out = base / (realm + ".zip")
+                package(root, out)
+                with ZipFile(out) as archive:
+                    self.assertEqual(archive.namelist(), [expected])
+            with self.assertRaises(ValueError):
+                scaffold(base, "bad-addon", "invalid")
+            self.assertFalse((base / "bad-addon").exists())
